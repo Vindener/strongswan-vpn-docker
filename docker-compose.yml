@@ -1,0 +1,16 @@
+services:
+  strongswan:
+    build: .
+    container_name: strongswan-vpn
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    network_mode: host
+    privileged: true
+    volumes:
+      - ./ipsec.conf:/etc/ipsec.conf:ro
+      - ./ipsec.secrets:/etc/ipsec.secrets:ro
+      - ./logs:/var/log
+    environment:
+      - TZ=Europe/Kyiv
